@@ -10,8 +10,10 @@ const fs = require('fs');
 const path = require('path');
 const HID = require('node-hid');
 
+// Keep paths compatible with lcd_thread.js. Linux defaults to hidraw.
+HID.setDriverType('libusb');
 const lcdDevices = HID.devices()
-    .filter(device => device.vendorId === 0x04d9 && device.productId === 0xfd01)
+    .filter(device => device.vendorId === 0x04d9 && device.productId === 0xfd01 && device.path)
     .map(device => ({ path: device.path, interface: device.interface }));
 
 let ledDevices = [];
@@ -24,8 +26,11 @@ try {
 }
 
 if (process.argv.includes('--lcd-path')) {
-    if (lcdDevices[0]) console.log(lcdDevices[0].path);
-    process.exit(lcdDevices.length > 0 ? 0 : 2);
+    // The S1 reports several interfaces with the same vendor and product IDs.
+    const displays = lcdDevices.filter(device => device.interface === 1);
+    if (displays.length !== 1) process.exit(2);
+    console.log(displays[0].path);
+    process.exit(0);
 }
 
 if (process.argv.includes('--led-path')) {

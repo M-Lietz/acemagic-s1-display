@@ -1,9 +1,3 @@
-## Live-Wartung – 15.11.2026
-
-Quellstand `002d478d563cac4fd6ddc67178fc6bd70b28f7fa` aus PR #26 veröffentlicht; Vue 3.5.45 und zuvor geprüfte Laufzeitupdates. 52 Tests, GUI-Build, GitHub-CI einschließlich Linux-Renderer, Archivprüfung und CodeQL erfolgreich. Das native Release wurde in einem getrennten temporären Ordner passend zur bestehenden Linux-Laufzeit gebaut; Paket-Audits ohne bekannte Schwachstelle. Archiv-SHA256: `a3e4515671f535ba8da3fb3339e77f877ca7da1f0fd6e8672cbea705a4e6ba56`.
-
-Aktiv: `0.1.5-002d478d563c`; Rückweg: `0.1.5-c202aa94d7fa`. Vorher Konfiguration gesichert, automatischen Rollback isoliert mit simuliertem Dienstfehler geprüft, danach über ops/deploy-release aktiviert. Healthcheck erfolgreich, LCD verbunden, keine Neustartfehler und Konfiguration unverändert. Zugangsdaten-Datei unverändert und nicht kopiert. Keine visuelle Prüfung am physischen TFT.
-
 # AceMagic S1 Display
 
 > **English summary:** Turn the built-in 170×320 LCD of the AceMagic S1 into a
@@ -15,7 +9,7 @@ Aktiv: `0.1.5-002d478d563c`; Rückweg: `0.1.5-c202aa94d7fa`. Vorher Konfiguratio
 > [Install in about 10 minutes](#installation-in-about-10-minutes) ·
 > [Design video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-design-showcase.mp4) ·
 > [Online/offline video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-status-demo.mp4) ·
-> [Release v0.1.3](https://github.com/M-Lietz/acemagic-s1-display/releases/tag/v0.1.3)
+> [Release v0.1.5](https://github.com/M-Lietz/acemagic-s1-display/releases/tag/v0.1.5)
 
 Ein natives 170×320-Systemdisplay für den **AceMagic S1**. Dreizehn
 unterschiedliche Ansichten zeigen den Zustand eines Proxmox-Homelabs ruhig,
@@ -102,8 +96,9 @@ Download the tested release archive and its checksum, verify both, then run the
 guided installer:
 
 ```bash
-release=acemagic-s1-display-0.1.3
-base=https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.3
+version=0.1.5
+release=acemagic-s1-display-$version
+base=https://github.com/M-Lietz/acemagic-s1-display/releases/download/v$version
 
 mkdir -p acemagic-s1-install
 cd acemagic-s1-install
@@ -114,6 +109,11 @@ tar -xzf "$release.tar.gz"
 cd acemagic-s1-display
 sudo ./install
 ```
+
+**Display offline on v0.1.5?** If the installer suggests `/dev/hidraw…`,
+use the [USB check for existing installations](docs/INSTALLATION.md#lcd-pfad-prüfen)
+to find the libusb path used by the display service. Changing file permissions
+alone won't fix a path mismatch.
 
 The installer explains every system change before applying it. It installs the
 application below `/opt/acemagic-s1-display`, stores protected credentials
@@ -167,6 +167,15 @@ Weitere Einzelheiten stehen in der [Betriebsdokumentation](docs/BETRIEB.md).
 - [Architektur und Sicherheitsgrenzen](docs/ARCHITEKTUR.md)
 - [Geführte Installation](docs/INSTALLATION.md)
 - [Entwicklung, Betrieb und Rollback](docs/BETRIEB.md)
+
+<details>
+<summary>Frühere Wartung am Referenzgerät vom 15.11.2026</summary>
+
+Quellstand `002d478d563cac4fd6ddc67178fc6bd70b28f7fa` aus PR #26 veröffentlicht; Vue 3.5.45 und zuvor geprüfte Laufzeitupdates. 52 Tests, GUI-Build, GitHub-CI einschließlich Linux-Renderer, Archivprüfung und CodeQL erfolgreich. Das native Release wurde in einem getrennten temporären Ordner passend zur bestehenden Linux-Laufzeit gebaut; Paket-Audits ohne bekannte Schwachstelle. Archiv-SHA256: `a3e4515671f535ba8da3fb3339e77f877ca7da1f0fd6e8672cbea705a4e6ba56`.
+
+Aktiv: `0.1.5-002d478d563c`; Rückweg: `0.1.5-c202aa94d7fa`. Vorher Konfiguration gesichert, automatischen Rollback isoliert mit simuliertem Dienstfehler geprüft, danach über ops/deploy-release aktiviert. Healthcheck erfolgreich, LCD verbunden, keine Neustartfehler und Konfiguration unverändert. Zugangsdaten-Datei unverändert und nicht kopiert. Keine visuelle Prüfung am physischen TFT.
+
+</details>
 
 ## Herkunft und Lizenz
 

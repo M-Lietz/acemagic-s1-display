@@ -157,7 +157,7 @@ nur bei genau einem Treffer für Interface 1 einen Pfad vor.
 
 Bei einer bestehenden Installation zuerst die Konfiguration sichern. In
 `/var/lib/s1panel/config.json` nur das oberste Feld `device` anpassen.
-`led.device` bleibt unverändert. Anschließend den Dienst neu starten und
+`led_config.device` bleibt unverändert. Anschließend den Dienst neu starten und
 den Healthcheck aus Abschnitt 4 prüfen.
 
 ```bash

@@ -5,6 +5,13 @@ orientiert sich an Keep a Changelog; Versionen folgen Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-28
+
+### Hinzugefügt
+
+- Die [Browserdemo](https://m-lietz.github.io/acemagic-s1-display/) zeigt
+  die Display-Ansichten mit Beispieldaten.
+
 ### Behoben
 
 - Die LCD-Erkennung verwendet wie der Anzeigedienst `libusb` und schlägt

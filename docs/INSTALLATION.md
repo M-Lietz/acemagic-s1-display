@@ -131,7 +131,11 @@ vorbereitet werden.
 
 ### LCD-Pfad prüfen
 
-Das Display verwendet `libusb`. Im veröffentlichten Paket **v0.1.5** kann die
+Ab **v0.1.6** schlägt der Installer den `libusb`-Pfad nur vor, wenn genau
+ein passendes LCD an Interface 1 erkannt wird. Vorhandene Einstellungen
+bleiben bei einem Update erhalten.
+
+Im Paket **v0.1.5** kann die
 Erkennung stattdessen einen Pfad wie `/dev/hidraw1` vorschlagen. Der Dienst
 kann diesen Pfad auch mit erweiterten Dateirechten nicht verwenden.
 Der folgende Befehl listet die passenden Geräte aus Sicht des Dienstkontos

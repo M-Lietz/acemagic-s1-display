@@ -9,7 +9,7 @@
 > [Install in about 10 minutes](#installation-in-about-10-minutes) ·
 > [Design video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-design-showcase.mp4) ·
 > [Online/offline video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-status-demo.mp4) ·
-> [Release v0.1.5](https://github.com/M-Lietz/acemagic-s1-display/releases/tag/v0.1.5)
+> [Latest release](https://github.com/M-Lietz/acemagic-s1-display/releases/latest)
 
 Ein natives 170×320-Systemdisplay für den **AceMagic S1**. Dreizehn
 unterschiedliche Ansichten zeigen den Zustand eines Proxmox-Homelabs ruhig,
@@ -96,7 +96,7 @@ Download the tested release archive and its checksum, verify both, then run the
 guided installer:
 
 ```bash
-version=0.1.5
+version=0.1.6
 release=acemagic-s1-display-$version
 base=https://github.com/M-Lietz/acemagic-s1-display/releases/download/v$version
 

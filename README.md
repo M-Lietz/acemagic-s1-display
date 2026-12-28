@@ -9,7 +9,7 @@
 > [Install in about 10 minutes](#installation-in-about-10-minutes) ·
 > [Design video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-design-showcase.mp4) ·
 > [Online/offline video](https://github.com/M-Lietz/acemagic-s1-display/releases/download/v0.1.2/acemagic-s1-status-demo.mp4) ·
-> [Release v0.1.5](https://github.com/M-Lietz/acemagic-s1-display/releases/tag/v0.1.5)
+> [Latest release](https://github.com/M-Lietz/acemagic-s1-display/releases/latest)
 
 Ein natives 170×320-Systemdisplay für den **AceMagic S1**. Dreizehn
 unterschiedliche Ansichten zeigen den Zustand eines Proxmox-Homelabs ruhig,
@@ -92,21 +92,23 @@ Ubuntu 22.04 and direct Ubuntu installations, but those variants still need
 independent installation reports. For an LXC, complete the documented USB
 passthrough first; that host-side preparation is not included in the estimate.
 
-Download the tested release archive and its checksum, verify both, then run the
-guided installer:
+The following Bash commands download the latest published archive and verify
+its checksum before starting the installer. If any step fails, the sequence stops.
 
 ```bash
-version=0.1.5
-release=acemagic-s1-display-$version
-base=https://github.com/M-Lietz/acemagic-s1-display/releases/download/v$version
-
-mkdir -p acemagic-s1-install
-cd acemagic-s1-install
-curl --fail --location --remote-name "$base/$release.tar.gz"
-curl --fail --location --remote-name "$base/$release.tar.gz.sha256"
-sha256sum --check "$release.tar.gz.sha256"
-tar -xzf "$release.tar.gz"
-cd acemagic-s1-display
+releases=https://github.com/M-Lietz/acemagic-s1-display/releases
+latest=$(curl -fsSL -o /dev/null -w '%{url_effective}' "$releases/latest") &&
+version=${latest##*/v} &&
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] &&
+archive=acemagic-s1-display-$version.tar.gz &&
+base=$releases/download/v$version &&
+mkdir -p acemagic-s1-install &&
+cd acemagic-s1-install &&
+curl -fLO "$base/$archive" &&
+curl -fLO "$base/$archive.sha256" &&
+sha256sum --check "$archive.sha256" &&
+tar -xzf "$archive" &&
+cd acemagic-s1-display &&
 sudo ./install
 ```
 

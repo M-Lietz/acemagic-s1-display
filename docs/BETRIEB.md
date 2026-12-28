@@ -44,6 +44,26 @@ npm run build
 Abhängigkeiten entstehen ausschließlich in den ignorierten
 `node_modules`-Verzeichnissen. `npm ci` verwendet die versionierten Lockfiles.
 
+## Browserdemo
+
+GitHub Pages veröffentlicht den Ordner `/docs` von `main` unter
+[m-lietz.github.io/acemagic-s1-display/](https://m-lietz.github.io/acemagic-s1-display/).
+Die statische Seite verwendet ausschließlich Beispieldaten. Sie hat keinen
+Zugriff auf Proxmox, die lokale Gallery oder die USB-Geräte. Ein Klick zeigt
+den gewählten Zustand sofort. Auf dem Gerät gelten die regulären Messintervalle.
+
+Nach Änderungen an Display-Renderern, Metrikformaten oder Katalog im
+Verzeichnis `s1panel` den Befehl `node scripts/render_browser_demo.js`
+ausführen. `npm test` prüft den Abgleich von `docs/assets/s1-renderers.js`
+mit den Originalen. Zum lokalen Test aus dem Projektstamm
+`python -m http.server 8000 --bind 127.0.0.1 --directory docs` starten.
+
+Nach der Veröffentlichung die Startseite ohne Anmeldung öffnen, die Designs
+durchschalten und die vier Situationen prüfen. Bei Verbindungsverlust bleiben
+die letzten Messwerte stehen und der CPU-Regler ist gesperrt. Der letzte
+funktionierende Stand bleibt in Git erhalten. Für einen Rückweg die betroffene
+Änderung per Revert zurücknehmen und den erneuten Pages-Build prüfen.
+
 ## Konfiguration
 
 1. `s1panel/config.instrument.example.json` nach `/var/lib/s1panel/config.json`

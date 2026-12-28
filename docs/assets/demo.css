@@ -1,0 +1,376 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: light-dark(#f5f7fb, #0d1017);
+  color: light-dark(#19202d, #e7edf5);
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  margin: 0;
+}
+main {
+  width: min(844px, 100% - 32px);
+  max-width: 100%;
+  margin: 30px auto;
+  min-width: 0;
+}
+footer,
+footer nav {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+footer {
+  justify-content: space-between;
+  font-size: 13px;
+  color: light-dark(#536070, #adb9cc);
+  line-height: 1.55;
+  padding: 16px 3px 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: light-dark(#99a7bf, #6f809d);
+}
+a:hover {
+  color: light-dark(#0964bd, #7fc7ff);
+  text-decoration-color: currentColor;
+}
+button,
+select,
+input[type='range']:enabled {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid light-dark(#1667c6, #8bc1ff);
+  outline-offset: 3px;
+}
+noscript {
+  display: block;
+  margin: 10px auto;
+}
+#ml-s1-preview [data-situation] {
+  --flag: var(--caution);
+}
+#ml-s1-preview [data-situation='normal'] {
+  --flag: var(--lit);
+}
+#ml-s1-preview [data-situation='offline'] {
+  --flag: var(--err);
+}
+@media (max-width: 640px) {
+  main {
+    margin: 12px auto;
+    width: calc(100% - 24px);
+  }
+  footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+#ml-s1-preview {
+  --paper: light-dark(#ffffff, #15181f);
+  --ink: light-dark(#19202d, #f2f5fc);
+  --sub: light-dark(#536070, #adb9cc);
+  --edge: light-dark(#d5dce7, #384153);
+  --relief: light-dark(#f3f6fa, #202633);
+  --select: light-dark(#eaf4ff, #102947);
+  --brand: light-dark(#0964bd, #7fc7ff);
+  --lit: light-dark(#067d4a, #69daac);
+  --caution: light-dark(#996006, #ffc660);
+  --err: light-dark(#bd3742, #ff8795);
+  container-type: inline-size;
+  color: var(--ink);
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+#ml-s1-preview * {
+  box-sizing: border-box;
+}
+#ml-s1-preview .s1-sheet {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+}
+#ml-s1-preview .s1-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  padding: 23px 10px 24px;
+  background:
+    radial-gradient(ellipse at 2% 88%, #0a415b, transparent 58%),
+    radial-gradient(ellipse at 105% 6%, #362253, transparent 58%),
+    linear-gradient(130deg, #060d18, #091524 57%, #0e0c1a);
+}
+#ml-s1-preview .s1-scene:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #9ebffa3b 0.7px, transparent 1px) 50% 50% / 15px 15px;
+  mask-image: linear-gradient(to bottom, #0009, #000, transparent);
+}
+#ml-s1-preview .s1-device {
+  position: relative;
+  width: min(78%, 252px);
+  padding: 17px 7.1% 40px;
+  border-radius: 22px;
+  border: 1px solid #838c9c;
+  background: linear-gradient(
+    89deg,
+    #0e1219 0%,
+    #353b48 1%,
+    #14161d 2.5%,
+    #05070a 4%,
+    #0d1016 49%,
+    #08090e 94%,
+    #454a55 98%,
+    #111622 100%
+  );
+  box-shadow:
+    0 20px 34px -6px #000b,
+    0 5px 8px #0007,
+    inset 0 1px 2px #e3eaff42;
+}
+#ml-s1-preview .s1-device:before {
+  content: '';
+  position: absolute;
+  inset: 4px 4.5% 23px;
+  border: 1px solid #ffffff0f;
+  border-radius: 14px;
+  background: linear-gradient(130deg, #c8e3ff0a, transparent 70%);
+  pointer-events: none;
+}
+#ml-s1-preview .s1-device:after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 1.5px);
+  height: 18px;
+  width: 3px;
+  border-radius: 70% 70% 20% 20%;
+  background: #c9e6ff;
+  box-shadow:
+    0 0 6px #478aff,
+    0 0 15px #3489ff;
+}
+#ml-s1-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 17/32;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 3px #010305,
+    0 0 12px #408cff14;
+}
+#ml-s1-preview .s1-panel {
+  padding: 28px clamp(19px, 4cqw, 38px) 24px;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 21px;
+}
+#ml-s1-preview .s1-eyebrow {
+  color: var(--brand);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+#ml-s1-preview h1 {
+  margin: 0;
+  color: var(--ink);
+  font:
+    600 clamp(24px, 4cqw, 31px)/1.16 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+#ml-s1-preview .s1-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+#ml-s1-preview .s1-count {
+  font-weight: 400;
+  color: var(--sub);
+}
+#ml-s1-preview .s1-switch {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 7px;
+}
+#ml-s1-preview button,
+#ml-s1-preview select {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font: inherit;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--paper);
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 1px 2px #00102b05;
+}
+#ml-s1-preview select {
+  display: block;
+  width: 100%;
+  padding: 0 9px;
+  font-weight: 500;
+  appearance: auto;
+}
+#ml-s1-preview button:hover,
+#ml-s1-preview select:hover {
+  background: var(--relief);
+}
+#ml-s1-preview button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+#ml-s1-preview .s1-state {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#ml-s1-preview .s1-state button {
+  font-size: 13px;
+  padding: 8px 9px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+#ml-s1-preview button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--select);
+  box-shadow: inset 0 0 0 0.4px var(--brand);
+  font-weight: 600;
+}
+#ml-s1-preview .s1-state button:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--flag);
+  flex: none;
+}
+#ml-s1-preview .s1-state button[aria-pressed='true']:before {
+  border-radius: 0;
+  width: 6px;
+  height: 10px;
+  transform: translate(1px, -1px) rotate(45deg);
+  border: solid var(--flag);
+  border-width: 0 2px 2px 0;
+  background: none;
+  margin-right: 2px;
+}
+#ml-s1-preview .s1-note {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.46;
+  min-height: 2.92em;
+  margin: 10px 0 0;
+  text-wrap: pretty;
+}
+#ml-s1-preview .s1-load {
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+#ml-s1-preview .s1-load output {
+  color: var(--brand);
+  font-weight: 600;
+}
+#ml-s1-preview .s1-load input {
+  display: block;
+  accent-color: var(--brand);
+  width: 100%;
+  height: 25px;
+  margin: 0;
+}
+#ml-s1-preview .s1-load:has(input:disabled) {
+  opacity: 0.7;
+}
+@container (max-width:620px) {
+  #ml-s1-preview .s1-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ml-s1-preview .s1-scene {
+    padding: 17px 0;
+  }
+  #ml-s1-preview .s1-device {
+    width: 204px;
+    padding: 12px 16px 31px;
+    border-radius: 17px;
+  }
+  #ml-s1-preview .s1-panel {
+    gap: 14px;
+    padding: 18px 16px 16px;
+  }
+  #ml-s1-preview .s1-panel header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  #ml-s1-preview .s1-eyebrow {
+    order: 1;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    margin-bottom: 0;
+  }
+  #ml-s1-preview h1 {
+    font-size: 21px;
+  }
+  #ml-s1-preview .s1-note {
+    min-height: 0;
+    margin-top: 8px;
+  }
+  #ml-s1-preview .s1-load {
+    padding-top: 11px;
+  }
+  #ml-s1-preview .s1-label {
+    margin-bottom: 6px;
+  }
+  #ml-s1-preview .s1-state button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  #ml-s1-preview select {
+    font-size: 16px;
+  }
+  #ml-s1-preview .s1-load input {
+    height: 44px;
+  }
+}

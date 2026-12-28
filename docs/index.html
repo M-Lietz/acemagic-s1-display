@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- AceMagic S1 Display · SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AceMagic S1 Display · Interaktive Proxmox-Demo</title>
+    <meta
+      name="description"
+      content="Alle 13 Ansichten des AceMagic S1 mit Beispieldaten ausprobieren. CPU-Last verändern, einen Container stoppen oder einen Verbindungsausfall simulieren."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/demo.css" />
+    <script type="module" src="./assets/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <noscript
+        >Für die interaktive Vorschau brauchst du JavaScript.
+        <a href="https://github.com/M-Lietz/acemagic-s1-display#acemagic-s1-display"
+          >Statische Ansichten ansehen</a
+        ></noscript
+      >
+      <section id="ml-s1-preview" aria-label="Interaktive AceMagic-S1-Displayvorschau">
+        <div class="s1-sheet">
+          <div class="s1-scene">
+            <div class="s1-device">
+              <canvas
+                width="510"
+                height="960"
+                role="img"
+                aria-label="S1-Display mit simulierten Proxmox-Daten"
+                >S1-Display mit simulierten Proxmox-Daten</canvas
+              >
+            </div>
+          </div>
+          <div class="s1-panel">
+            <header>
+              <div class="s1-eyebrow">Beispieldaten</div>
+              <h1>AceMagic S1</h1>
+            </header>
+            <div>
+              <label class="s1-label" for="ml-s1-design"
+                >Display-Design
+                <span class="s1-count" aria-live="polite" id="ml-s1-count">1 von 13</span></label
+              >
+              <div class="s1-switch">
+                <button type="button" aria-label="Vorheriges Design" id="ml-s1-prev">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12.5 4-6 6 6 6" />
+                  </svg>
+                </button>
+                <select id="ml-s1-design" aria-describedby="ml-s1-count"></select>
+                <button type="button" aria-label="Nächstes Design" id="ml-s1-next">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m7.5 4 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="s1-label" id="ml-s1-state-title">Situation</div>
+              <div class="s1-state" role="group" aria-labelledby="ml-s1-state-title">
+                <button type="button" aria-pressed="true" data-situation="normal">Alles läuft</button>
+                <button type="button" aria-pressed="false" data-situation="container">Container aus</button>
+                <button type="button" aria-pressed="false" data-situation="backup">Backup zu alt</button>
+                <button type="button" aria-pressed="false" data-situation="offline">Host offline</button>
+              </div>
+              <output class="s1-note" aria-live="polite" id="ml-s1-note"></output>
+            </div>
+            <div class="s1-load">
+              <label class="s1-label" for="ml-s1-load"
+                >CPU-Last des Hosts <output id="ml-s1-value" for="ml-s1-load">26 %</output></label
+              >
+              <input type="range" min="0" max="100" step="1" value="26" id="ml-s1-load" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <nav aria-label="Projektlinks">
+          <a href="https://github.com/M-Lietz/acemagic-s1-display">Projekt auf GitHub</a>
+          <a href="https://github.com/M-Lietz/acemagic-s1-display/blob/main/docs/INSTALLATION.md"
+            >Installation</a
+          >
+        </nav>
+        <div>
+          Basis von <a href="https://github.com/tjaworski/AceMagic-S1-LED-TFT-Linux">Tomasz Jaworski</a> ·
+          <a href="https://github.com/M-Lietz/acemagic-s1-display/blob/main/LICENSE">GPL-3.0</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -5,6 +5,13 @@ orientiert sich an Keep a Changelog; Versionen folgen Semantic Versioning.
 
 ## [Unreleased]
 
+### Behoben
+
+- Die LCD-Erkennung verwendet wie der Anzeigedienst `libusb` und schlägt
+  bei mehreren USB-Schnittstellen nur einen eindeutigen Pfad für Interface 1
+  vor. Die Installationsanleitung enthält eine Prüfung für v0.1.5
+  ([#31](https://github.com/M-Lietz/acemagic-s1-display/issues/31)).
+
 ## [0.1.5] - 2026-10-28
 
 ### Geändert

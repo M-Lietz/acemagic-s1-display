@@ -127,17 +127,41 @@ sudo ./install --ca /root/pve-root-ca.pem
 ```
 
 Ist USB noch nicht sichtbar, kann die Installation mit `--no-start`
-vorbereitet werden. Geräte zeigt anschließend dieser Befehl:
+vorbereitet werden.
+
+### LCD-Pfad prüfen
+
+Das Display verwendet `libusb`. Im veröffentlichten Paket **v0.1.5** kann die
+Erkennung stattdessen einen Pfad wie `/dev/hidraw1` vorschlagen. Der Dienst
+kann diesen Pfad auch mit erweiterten Dateirechten nicht verwenden.
+Der folgende Befehl listet die passenden Geräte aus Sicht des Dienstkontos
+auf. Er funktioniert auch mit v0.1.5 und ändert die Konfiguration nicht.
 
 ```bash
-sudo node /opt/acemagic-s1-display/current/s1panel/scripts/detect_devices.js
+cd /opt/acemagic-s1-display/current/s1panel
+sudo -u s1panel node -e '
+const hid = require("node-hid");
+hid.setDriverType("libusb");
+console.table(hid.devices()
+  .filter(d => d.vendorId === 0x04d9 && d.productId === 0xfd01)
+  .map(d => ({ interface: d.interface, path: d.path })));
+'
 ```
 
-Danach den erkannten LCD-Pfad in `/var/lib/s1panel/config.json` eintragen und
-den Dienst starten:
+Beim getesteten S1 erscheinen drei Schnittstellen. Das LCD verwendet
+**Interface 1**. Übernimm den zugehörigen `path` von deinem Gerät.
+Fehlt der Eintrag, prüfe die USB-Durchreichung und die Gruppenzugehörigkeit
+des Dienstkontos. Bei mehreren passenden Displays zuerst klären, welches
+Gerät angeschlossen ist. Die korrigierte Erkennung im Quellcode schlägt
+nur bei genau einem Treffer für Interface 1 einen Pfad vor.
+
+Bei einer bestehenden Installation zuerst die Konfiguration sichern. In
+`/var/lib/s1panel/config.json` nur das oberste Feld `device` anpassen.
+`led_config.device` bleibt unverändert. Anschließend den Dienst neu starten und
+den Healthcheck aus Abschnitt 4 prüfen.
 
 ```bash
-sudo systemctl start s1panel
+sudo systemctl restart s1panel
 ```
 
 ## 4. Prüfung und Gallery

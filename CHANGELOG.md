@@ -12,12 +12,19 @@ orientiert sich an Keep a Changelog; Versionen folgen Semantic Versioning.
 - Die [Browserdemo](https://m-lietz.github.io/acemagic-s1-display/) zeigt
   die Display-Ansichten mit Beispieldaten.
 
+### Geändert
+
+- Die Kurzanleitung lädt das zuletzt veröffentlichte Paket und bricht bei
+  einem fehlgeschlagenen Download oder einer falschen Prüfsumme ab.
+- Express, Vue und die Build-Werkzeuge wurden aktualisiert.
+
 ### Behoben
 
 - Die LCD-Erkennung verwendet wie der Anzeigedienst `libusb` und schlägt
   bei mehreren USB-Schnittstellen nur einen eindeutigen Pfad für Interface 1
   vor. Die Installationsanleitung enthält eine Prüfung für v0.1.5
   ([#31](https://github.com/M-Lietz/acemagic-s1-display/issues/31)).
+- Die Galerie erzeugt plattformunabhängige Vorschau-URLs.
 
 ## [0.1.5] - 2026-10-28
 

@@ -34,11 +34,15 @@ Fingerprint muss nach einer bewussten Prüfung im Projekt aktualisiert werden.
 
 Auf der Seite [Releases](https://github.com/M-Lietz/acemagic-s1-display/releases)
 das Archiv für die gewünschte Version und die gleichnamige `.sha256`-Datei
-laden. Beide Dateien müssen im selben Verzeichnis liegen.
+laden. Lege nur diese beiden Dateien in einen frischen Ordner und öffne dort
+eine Bash-Shell. Bei einem Fehler vor dem Entpacken anhalten und beide Dateien
+erneut von derselben Release-Seite laden.
 
 ```bash
-sha256sum --check acemagic-s1-display-*.tar.gz.sha256
-tar -xzf acemagic-s1-display-*.tar.gz
+archives=(acemagic-s1-display-*.tar.gz)
+[[ ${#archives[@]} == 1 && -f "${archives[0]}" ]] &&
+sha256sum --check "${archives[0]}.sha256" &&
+tar -xzf "${archives[0]}" &&
 cd acemagic-s1-display
 ```
 

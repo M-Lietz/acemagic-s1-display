@@ -29,9 +29,9 @@
     "npm": ">=11 <12"
   },
   "dependencies": {
-    "canvas": "^3.2.3",
+    "canvas": "^3.2.5",
     "express": "^5.3.0",
-    "node-hid": "^3.4.0",
+    "node-hid": "^3.5.0",
     "serialport": "^13.0.0",
     "winston": "^3.19.0"
   },
